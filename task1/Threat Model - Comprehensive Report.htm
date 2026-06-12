@@ -1,0 +1,3130 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><META content="IE=5.0000" http-equiv="X-UA-Compatible">
+<TITLE>Threat Model - Comprehensive Report</TITLE>
+<META content="text/html; charset=utf-8" http-equiv=Content-Type><LINK 
+rel=stylesheet type=text/css 
+href="Threat%20Model%20-%20Comprehensive%20Report_files/styles.css">
+<META name=GENERATOR content="MSHTML 11.00.10570.1001"></HEAD>
+<BODY>
+<DIV class=comprehensiveTitle>Threat Model</DIV><BR>
+<DIV class=jumplinks><A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#business_objectives">Business 
+Objectives</A> | <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#roles">Roles</A> 
+| <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#components">Components</A> 
+| <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#external_dependencies">External 
+Dependencies</A> | <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#data">Data</A> 
+| <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#application_use_cases">Application 
+Use Cases</A> | <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#confidentiality_threats">Confidentiality 
+Threats</A> | <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#integrity_threats">Integrity 
+Threats</A> | <A 
+href="file:///C:/Users/ACER/AppData/Roaming/Microsoft/TAM/Temp/Reports/1c7b46e1-e402-4347-b366-a2635f2b628c.htm#availability_threats">Availability 
+Threats</A></DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=2><B>Threat Model Information</B></TD></TR>
+  <TR>
+    <TD width="20%">Name </TD>
+    <TD>Threat Model</TD></TR>
+  <TR>
+    <TD width="20%">Description</TD>
+    <TD></TD></TR></TBODY></TABLE><BR><A name=business_objectives>
+<DIV class=mainSection>Business Objectives</DIV><BR>
+<DIV class=mainSectionText>The business objectives define the objectives behind 
+the implementation of the system. These objectives are supported by use cases. 
+</DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader>Business Objectives</TD></TR>
+  <TR>
+    <TD>Human Resource Management System (HRMS)</TD></TR></TBODY></TABLE><BR><A 
+name=roles>
+<DIV class=mainSection>Roles</DIV><BR>
+<DIV class=mainSectionText>Roles define the privilege levels users have. They 
+are logical groups of users who use the application, and can perform the 
+necessary functions defined by the application. These groups are then divided 
+into two sub groups, User Roles and Service Roles. User Roles contain users who 
+interact with the application. Service Roles contain users under which services 
+are executed. </DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=4>User Roles</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Description</TD>
+    <TD class=subHeader>Auth. Mechanism</TD>
+    <TD class=subHeader># of Identities</TD></TR>
+  <TR>
+    <TD>System Administrator</TD>
+    <TD>Manages system configuration, user accounts, access control, and audit 
+      logs. Full administrative access.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>1-5</TD></TR>
+  <TR>
+    <TD>HR Specialist</TD>
+    <TD>Handles day-to-day employee records (onboarding, updates, offboarding) 
+      and processes leave approvals.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>51-100</TD></TR>
+  <TR>
+    <TD>HR Finance</TD>
+    <TD>Responsible for payroll calculation, salary disbursement, and 
+      compensation reporting.</TD>
+    <TD>Forms</TD>
+    <TD>6-10</TD></TR>
+  <TR>
+    <TD>Security Guard</TD>
+    <TD>Registers visitors, queries visitor history, manages visitor badge/log 
+      records.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>51-100</TD></TR>
+  <TR>
+    <TD>HR Manager</TD>
+    <TD>Views business overview dashboards and cross-module reports. Read-only 
+      access across all functions.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>6-10</TD></TR>
+  <TR>
+    <TD>Employee</TD>
+    <TD>Regular employee: views own information, applies for leave, changes 
+      own password.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>501-1000</TD></TR>
+  <TR>
+    <TD>Recruiter</TD>
+    <TD>Manages recruitment lifecycle: posts jobs, screens candidates, 
+      schedules interviews, processes hiring.</TD>
+    <TD>Windows Integrated</TD>
+    <TD>6-10</TD></TR></TBODY></TABLE><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=4>Service Roles</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Description</TD>
+    <TD class=subHeader>Auth. Mechanism</TD>
+    <TD class=subHeader># of Identities</TD></TR>
+  <TR>
+    <TD vAlign=top>AppServerIdentity</TD>
+    <TD vAlign=top>Runtime identity under which the Application Server process 
+      executes. Accesses the database on behalf of users.</TD>
+    <TD vAlign=top>Windows Integrated</TD>
+    <TD vAlign=top>1-5</TD></TR>
+  <TR>
+    <TD vAlign=top>DBServerIdentity</TD>
+    <TD vAlign=top>Runtime identity for the Database Server service. Performs 
+      data storage and retrieval operations.</TD>
+    <TD vAlign=top>Windows Integrated</TD>
+    <TD vAlign=top>1-5</TD></TR>
+  <TR>
+    <TD vAlign=top>AuthServiceIdentity</TD>
+    <TD vAlign=top>Runtime identity for the Authentication Service. Validates 
+      user credentials and manages sessions.</TD>
+    <TD vAlign=top>Windows Integrated</TD>
+    <TD vAlign=top>1-5</TD></TR></TBODY></TABLE><BR><A name=components>
+<DIV class=mainSection>Components</DIV><BR>
+<DIV class=mainSectionText>Components define the high level building blocks of 
+the system. Components are decomposed logically into services and objects 
+through which the user interacts with the system. Both components and objects 
+can talk to each other in order to fulfill a user action. </DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=5>Components</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Roles</TD>
+    <TD class=subHeader>Type</TD>
+    <TD class=subHeader>Tech. Type</TD>
+    <TD class=subHeader>Run As</TD></TR>
+  <TR>
+    <TD vAlign=top>Desktop Client</TD>
+    <TD vAlign=top>System Administrator<BR>HR Specialist<BR>HR 
+      Finance<BR>Security Guard<BR>HR Manager<BR>Employee<BR>Recruiter </TD>
+    <TD vAlign=top>Thick Client</TD>
+    <TD vAlign=top>.NET Framework 2.0</TD>
+    <TD vAlign=top></TD></TR>
+  <TR>
+    <TD vAlign=top>Application Server</TD>
+    <TD vAlign=top>AppServerIdentity </TD>
+    <TD vAlign=top>Windows Service</TD>
+    <TD vAlign=top>.NET Framework 2.0</TD>
+    <TD vAlign=top></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <CENTER>
+      <TABLE id=Table6 cellSpacing=1 cellPadding=0 width="80%">
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=3>Objects</TD></TR>
+        <TR>
+          <TD class=subHeader>Name</TD>
+          <TD class=subHeader>Description</TD>
+          <TD class=subHeader>Roles</TD></TR>
+        <TR>
+          <TD vAlign=top>Authentication Service</TD>
+          <TD vAlign=top>Handles user login authentication, credential 
+            verification, session token generation, and role-based access 
+            control enforcement. Runs within the Application Server process.</TD>
+          <TD vAlign=top>AppServerIdentity</TD></TR>
+        <TR>
+          <TD vAlign=top>Payroll Engine</TD>
+          <TD vAlign=top>Core payroll calculation module: computes net pay 
+            from base salary, bonuses, and deductions. Runs only during 
+            designated payroll cycles. Requires dual-approval workflow before 
+            disbursement.</TD>
+          <TD 
+  vAlign=top>AppServerIdentity</TD></TR></TBODY></TABLE></CENTER><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>Database Server</TD>
+    <TD vAlign=top>DBServerIdentity </TD>
+    <TD vAlign=top>Database</TD>
+    <TD vAlign=top>SQL Server 2005</TD>
+    <TD vAlign=top></TD></TR></TBODY></TABLE><BR><BR><A name=external_dependencies>
+<DIV class=mainSection>External Dependencies</DIV><BR>
+<DIV class=mainSectionText>External dependency is a type of component which is 
+external to the application and application does not have control over the 
+behavior or the implementation of the dependency. </DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=4>External Dependencies</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Description</TD>
+    <TD class=subHeader>Dependency Type</TD></TR>
+  <TR>
+    <TD vAlign=top>Corporate Active Directory</TD>
+    <TD vAlign=top>Enterprise directory service (LDAP/Kerberos) for user 
+      identity management and SSO integration. Runs on domain controllers within 
+      the LAN.</TD>
+    <TD vAlign=top>Windows Service</TD></TR>
+  <TR>
+    <TD vAlign=top>Email Notification Service</TD>
+    <TD vAlign=top>Internal SMTP server for sending leave approval 
+      notifications, interview invitations, and system alerts to employees.</TD>
+    <TD vAlign=top>Windows Service</TD></TR>
+  <TR>
+    <TD vAlign=top>File Storage Server</TD>
+    <TD vAlign=top>Network shared storage (SMB/CIFS) for storing candidate 
+      resumes, employee documents, and generated reports.</TD>
+    <TD vAlign=top>File Service</TD></TR></TBODY></TABLE><BR><BR><A name=data>
+<DIV class=mainSection>Data</DIV><BR>
+<DIV class=mainSectionText>Data can be logically broken down into data elements 
+grouped based on the classification. Data is actively stored in one or more 
+components which can be accessed by the user. </DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=5>Data</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Description</TD>
+    <TD class=subHeader>Data Elements</TD>
+    <TD class=subHeader>Data Classification</TD>
+    <TD class=subHeader>Data Stores</TD></TR>
+  <TR>
+    <TD vAlign=top>Employee</TD>
+    <TD vAlign=top>Employee personal and employment records</TD>
+    <TD vAlign=top>Name, IDNumber, ContactInfo, Department, Position, 
+      HireDate, Status</TD>
+    <TD vAlign=top>High Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Payroll Engine<BR>Database 
+    Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>System Administrator</FONT> 
+          </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center><B>D</B></TD>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Specialist</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Finance</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Security Guard</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HostEmployeeID = self 
+            only</FONT> </TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>EmployeeID = self 
+            only</FONT> </TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>DBServerIdentity</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>UserAccount</TD>
+    <TD vAlign=top>System login credentials, password hashes, and role 
+      assignments</TD>
+    <TD vAlign=top>Username, PasswordHash, Role, EmployeeID (FK), 
+    LastLoginTime</TD>
+    <TD vAlign=top>Medium Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Authentication Service<BR>Database 
+      Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>System Administrator</FONT> 
+          </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center><B>D</B></TD>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>EmployeeID = self only 
+            (password change only)</FONT> </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>Payroll</TD>
+    <TD vAlign=top>Salary calculation results and compensation records</TD>
+    <TD vAlign=top>EmployeeID (FK), BaseSalary, Bonus, Deduction, NetPay, 
+      PayMonth, ModifiedBy, ModifiedTime</TD>
+    <TD vAlign=top>High Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Payroll Engine<BR>Database 
+    Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Finance</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Aggregated/department-level 
+            only</FONT> </TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>EmployeeID = self 
+            only</FONT> </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>LeaveRecord </TD>
+    <TD vAlign=top>Leave applications, approval status, and processing 
+    history</TD>
+    <TD vAlign=top>EmployeeID (FK), LeaveType, StartDate, EndDate, Reason, 
+      Status, ApproverID (FK), ApprovedTime</TD>
+    <TD vAlign=top>Medium Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Specialist</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Update only Status field for 
+            approval</FONT> </TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>EmployeeID = self 
+            only</FONT> </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>Visitor</TD>
+    <TD vAlign=top>Visitor registration, check-in/out logs, and badge 
+      assignment</TD>
+    <TD vAlign=top>VisitorName, IDNumber, HostEmployeeID (FK), Purpose, 
+      CheckInTime, CheckOutTime, BadgeNumber</TD>
+    <TD vAlign=top>Medium Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Security Guard</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>AuditLog</TD>
+    <TD vAlign=top>System-wide operation audit trail for all sensitive 
+    actions</TD>
+    <TD vAlign=top>Timestamp, UserID (FK), Action, TargetObject, TargetID, 
+      OldValue, NewValue, IPAddress</TD>
+    <TD vAlign=top>Medium Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>System Administrator</FONT> 
+          </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Auto-created by system; 
+            manual Read only</FONT> </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>Department</TD>
+    <TD vAlign=top>Organizational department hierarchy and structure</TD>
+    <TD vAlign=top>DeptName, DeptCode, ManagerID (FK), ParentDeptID (FK)</TD>
+    <TD vAlign=top>Low Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>System Administrator</FONT> 
+          </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center><B>D</B></TD>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Specialist</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Finance</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Recruiter</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>JobPosting</TD>
+    <TD vAlign=top>Recruitment job advertisements with requirements and 
+      deadlines</TD>
+    <TD vAlign=top>JobTitle, Department, Description, Requirements, PostDate, 
+      Deadline, Status</TD>
+    <TD vAlign=top>Low Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Employee</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Recruiter</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center><B>D</B></TD>
+          <TD vAlign=top></TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD vAlign=top>Candidate</TD>
+    <TD vAlign=top>Job applicant personal information, resume, and hiring 
+      progress</TD>
+    <TD vAlign=top>Name, ContactInfo, ResumePath, AppliedJobID (FK), 
+      Education, Experience, InterviewStatus, HiringStatus</TD>
+    <TD vAlign=top>High Business Impact PII</TD>
+    <TD vAlign=top>Application Server<BR>Database Server<BR></TD></TR>
+  <TR>
+    <TD colSpan=5><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=9>Access Control</TD></TR>
+        <TR>
+          <TD class=subHeader>Role</TD>
+          <TD class=subHeader colSpan=4 align=center>Access Control</TD>
+          <TD class=subHeader>Condition</TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>HR Manager</FONT> </TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top width=20 align=center>
+          <TD vAlign=top></TD></TR>
+        <TR>
+          <TD vAlign=top><FONT size=1 face=Tahoma>Recruiter</FONT> </TD>
+          <TD vAlign=top width=20 align=center><B>C</B></TD>
+          <TD vAlign=top width=20 align=center><B>R</B></TD>
+          <TD vAlign=top width=20 align=center><B>U</B></TD>
+          <TD vAlign=top width=20 align=center>
+          <TD 
+vAlign=top></TD></TR></TBODY></TABLE><BR></TD></TR></TBODY></TABLE><BR><BR><A 
+name=application_use_cases>
+<DIV class=mainSection>Application Use Cases</DIV><BR>
+<DIV class=mainSectionText>Use cases are fulfilled by a sequence of calls. Each 
+use case is targeted towards a specific business objective. Each call captures 
+the user's action on a component. Each use case achieves a net data effect on a 
+data. </DIV><BR><BR>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader colSpan=4>Application Use Cases</TD></TR>
+  <TR>
+    <TD class=subHeader>Name</TD>
+    <TD class=subHeader>Description</TD>
+    <TD class=subHeader>Roles</TD>
+    <TD class=subHeader>Net Data Effect</TD></TR>
+  <TR>
+    <TD>User Authentication</TD>
+    <TD>User launches the desktop client and provides credentials 
+      (username/password). The system verifies credentials via the 
+      Authentication Service, creates a session, and loads the role-specific 
+      interface. On failure, the system logs the attempt and denies access.</TD>
+    <TD>System Administrator<BR>HR Specialist<BR>HR Finance<BR>Security 
+      Guard<BR>HR Manager<BR>Employee<BR>Recruiter</TD>
+    <TD><B>R</B> UserAccount</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Submit Credentials</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Authentication Request</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/c5ccb993-e176-4d50-bb94-55108ed275a0.jpg"></TD></TR>
+  <TR>
+    <TD>Employee Information Management</TD>
+    <TD>HR Specialist creates new employee records (onboarding), searches and 
+      views existing records, updates employee information (department, 
+      position, contact), and processes offboarding (deactivation). All 
+      modifications are logged to AuditLog.</TD>
+    <TD>HR Specialist<BR>HR Manager</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> Employee</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Specialist</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Manage Employee Records</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Employee Operation Request</FONT> 
+          </TD>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/6e32601f-fd6f-4679-9aa2-78e16fce1307.jpg"></TD></TR>
+  <TR>
+    <TD>Payroll Calculation &amp; Disbursement</TD>
+    <TD>HR Finance triggers payroll calculation. The Payroll Engine computes 
+      net pay (base + bonus - deductions) for all employees. HR Finance reviews 
+      the results, makes adjustments if needed, and confirms disbursement. 
+      Requires secondary approval from another HR Finance member before 
+      finalization.</TD>
+    <TD>HR Finance<BR>HR Manager</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> Payroll</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Finance</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Initiate Payroll Calculation</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Payroll Calculation Request</FONT> 
+          </TD>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/a6cbfd1d-622a-47fe-a3a1-67012cf1304d.jpg"></TD></TR>
+  <TR>
+    <TD>Visitor Registration &amp; Query</TD>
+    <TD>Security Guard registers a visitor upon arrival (name, ID, host 
+      employee, purpose, badge number). At departure, the guard records 
+      check-out time. Guards can query visitor history by date, host employee, 
+      or visitor name.</TD>
+    <TD>Security Guard<BR>HR Manager</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> Visitor</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Security Guard</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Manage Visitor Records</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Visitor Operation Request</FONT> 
+          </TD>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/bf3ff3ff-157d-4ee9-9134-3900961c5948.jpg"></TD></TR>
+  <TR>
+    <TD>Leave Application &amp; Approval</TD>
+    <TD>Employee submits a leave application (type, dates, reason). HR 
+      Specialist reviews and approves or rejects the request. The system updates 
+      the leave record status and notifies the employee via email.</TD>
+    <TD>HR Specialist<BR>HR Manager<BR>Employee</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> LeaveRecord </TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Employee</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Submit Leave Application</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Leave Application</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/f4027ffb-ff09-4411-a3d5-2006ee492d47.jpg"></TD></TR>
+  <TR>
+    <TD>System Configuration &amp; Maintenance</TD>
+    <TD>System Administrator manages user accounts (create, disable, reset 
+      passwords), configures role assignments, sets system parameters (session 
+      timeout, password policy), and performs maintenance operations (data 
+      backup, log archival).</TD>
+    <TD>System Administrator</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> <B>D</B> UserAccount</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Manage System Configuration</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT><BR></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> </TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Application Server</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send Configuration Operation</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/d9b1b283-f6fd-4a91-b92f-65e852b01c3a.jpg"></TD></TR>
+  <TR>
+    <TD>Business Overview Dashboard</TD>
+    <TD>HR Manager accesses the dashboard to view aggregated business metrics: 
+      headcount by department, payroll summaries, leave statistics, visitor 
+      trends, and recruitment pipeline status. All data is read-only; no 
+      modifications are permitted.</TD>
+    <TD>HR Manager</TD>
+    <TD><B>R</B> Employee</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Manager</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>View Business Dashboard</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/4fd7627b-69d9-468d-960f-bedf0516d2f4.jpg"></TD></TR>
+  <TR>
+    <TD>Audit Log Review</TD>
+    <TD>System Administrator queries and reviews the audit log to investigate 
+      security incidents, track suspicious activities, or generate compliance 
+      reports. Supports filtering by date range, user, action type, and target 
+      object.</TD>
+    <TD>System Administrator</TD>
+    <TD><B>R</B> AuditLog</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Query Audit Logs</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/b0d5f33a-08bf-4ab9-979d-446645836cc5.jpg"></TD></TR>
+  <TR>
+    <TD>Password Change</TD>
+    <TD>Any authenticated user can change their own password. System 
+      Administrator can reset passwords for any user account. The system 
+      enforces password complexity policy and logs the change event.</TD>
+    <TD>System Administrator<BR>HR Specialist<BR>HR Finance<BR>Security 
+      Guard<BR>HR Manager<BR>Employee<BR>Recruiter</TD>
+    <TD><B>R</B> <B>U</B> UserAccount</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Request Password Change</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/3068d53c-5b1e-44c1-a0c6-8e1f4c9cf08c.jpg"></TD></TR>
+  <TR>
+    <TD>Recruitment Management</TD>
+    <TD>Recruiter creates job postings (title, requirements, deadline), 
+      reviews incoming candidate applications, updates interview status 
+      (scheduled, passed, rejected), and processes final hiring decisions. HR 
+      Manager can view recruitment pipeline metrics.</TD>
+    <TD>HR Manager<BR>Recruiter</TD>
+    <TD><B>C</B> <B>R</B> <B>U</B> <B>D</B> JobPosting</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Recruiter</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Manage Recruitment</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/a218ebb4-b5c7-4e74-8a76-9301f2d55207.jpg"></TD></TR>
+  <TR>
+    <TD>Dual Approval</TD>
+    <TD>When HR Finance finalizes a payroll run, a second HR Finance member 
+      must review and approve before disbursement. This is a mandatory 
+      segregation-of-duties control for payroll integrity.</TD>
+    <TD>HR Finance</TD>
+    <TD><B>R</B> <B>U</B> Payroll</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Finance</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Review and Approve Payroll</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/b7141138-0a5a-45ec-beea-0c382f3bee37.jpg"></TD></TR>
+  <TR>
+    <TD>Data Backup</TD>
+    <TD>System Administrator performs scheduled or manual full/incremental 
+      backups of the HRMS database to the File Storage Server. Ensures disaster 
+      recovery capability.</TD>
+    <TD>System Administrator</TD>
+    <TD><B>R</B> Employee</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Initiate Data Backup</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/10f322a7-a9dd-4861-b508-6d05a77bbfeb.jpg"></TD></TR>
+  <TR>
+    <TD>Log Archival</TD>
+    <TD>System Administrator archives old audit logs to the File Storage 
+      Server to free database space. Archived logs remain accessible for 
+      compliance audits.</TD>
+    <TD>System Administrator</TD>
+    <TD><B>R</B> <B>D</B> AuditLog</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Initiate Log Archival</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/51b02e37-2cad-4817-be27-c8930fa0b4ae.jpg"></TD></TR>
+  <TR>
+    <TD>Employee Onboarding</TD>
+    <TD>HR Specialist processes a new hire: creates Employee record, 
+      provisions UserAccount, assigns department and role. May trigger email 
+      notification to IT for equipment setup.</TD>
+    <TD>HR Specialist</TD>
+    <TD><B>C</B> Employee</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Specialist</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Process New Employee Onboarding</FONT> 
+          </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/57769400-3605-40d7-a025-4c2b5bbeaa14.jpg"></TD></TR>
+  <TR>
+    <TD>Employee Offboarding</TD>
+    <TD>HR Specialist processes employee departure: updates Employee status to 
+      inactive, disables UserAccount, archives personnel records. May trigger 
+      email notification to IT for access revocation.</TD>
+    <TD>HR Specialist</TD>
+    <TD><B>R</B> <B>U</B> Employee</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>HR Specialist</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Process Employee Offboarding</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/4cc0c42e-8f71-48a2-82fe-5d1d5059469f.jpg"></TD></TR>
+  <TR>
+    <TD>Email Notification</TD>
+    <TD>System automatically sends email notifications via the internal SMTP 
+      server for key events: leave application submitted, leave 
+      approved/rejected, interview scheduled, onboarding/offboarding 
+    processed.</TD>
+    <TD>
+    <TD></TD>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>System Administrator</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Send System Notification Email</FONT> 
+          </TD>
+          <TD><FONT size=1 face=Tahoma>Email Notification Service</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/581c0355-ad67-4851-936c-5afd7fb26595.jpg"></TD></TR>
+  <TR>
+    <TD>Post Job</TD>
+    <TD>Recruiter creates and publishes a new job posting: defines job title, 
+      department, requirements, and application deadline. The posting becomes 
+      visible to Employee users for internal referral.</TD>
+    <TD>Recruiter</TD>
+    <TD><B>C</B> JobPosting</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Recruiter</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Create Job Posting</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/8fbf71a8-34df-43b6-9292-518367fd7a59.jpg"></TD></TR>
+  <TR>
+    <TD>Schedule Interview</TD>
+    <TD>Recruiter reviews candidate applications, updates interview status 
+      (scheduled, passed, rejected), and triggers email notification to the 
+      candidate. HR Manager can view interview pipeline progress.</TD>
+    <TD>HR Manager<BR>Recruiter</TD>
+    <TD><B>R</B> <B>U</B> Candidate</TD></TR>
+  <TR>
+    <TD colSpan=4><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center border=0>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader colSpan=4>Calls</TD></TR>
+        <TR>
+          <TD class=subHeader>Caller</TD>
+          <TD class=subHeader>Action</TD>
+          <TD class=subHeader>Component</TD>
+          <TD class=subHeader>Authorization</TD></TR>
+        <TR>
+          <TD><FONT size=1 face=Tahoma>Recruiter</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Update Interview Status</FONT> </TD>
+          <TD><FONT size=1 face=Tahoma>Desktop Client</FONT></TD>
+          <TD><FONT size=1 face=Tahoma>Delegate Caller</FONT> 
+      </TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD colSpan=4 align=center><IMG 
+      src="Threat%20Model%20-%20Comprehensive%20Report_files/4adff042-b442-400c-b9c1-3786dd5b7f6f.jpg"></TD></TR></TBODY></TABLE><BR><BR>
+<DIV class=mainSection>Threats</DIV><BR>
+<DIV class=mainSectionText>A threat is defined as an undesired event, a 
+potential occurrence, often best described as an effect that might damage or 
+compromise an asset or objective. It may or may not be malicious in nature. 
+</DIV><BR><BR><A name=confidentiality_threats>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader>Confidentiality Threats</TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Submit Credentials&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Send Authentication Request&gt; 
+      using &lt;Application Server&gt; by &lt;System 
+      Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>XML Injection : Perform context-sensitive 
+            encoding</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Manage Employee Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Initiate Payroll Calculation&gt; 
+      using &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Manage Visitor Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;Security Guard&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Submit Leave Application&gt; using 
+      &lt;Desktop Client&gt; by &lt;Employee&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Manage System Configuration&gt; 
+      using &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;View Business Dashboard&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Manager&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Query Audit Logs&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Request Password Change&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Manage Recruitment&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Review and Approve Payroll&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Initiate Data Backup&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Initiate Log Archival&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Process New Employee Onboarding&gt; 
+      using &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Process Employee Offboarding&gt; 
+      using &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Send System Notification Email&gt; 
+      using &lt;Email Notification Service&gt; by &lt;System 
+      Administrator&gt;</B></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Create Job Posting&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Unauthorized disclosure of &lt;Update Interview Status&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR></TBODY></TABLE><BR><BR><A 
+name=integrity_threats>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader>Integrity Threats</TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Submit Credentials&gt; using &lt;Desktop 
+      Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Send Authentication Request&gt; using 
+      &lt;Application Server&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>XML Injection : Perform context-sensitive 
+            encoding</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Manage Employee Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Initiate Payroll Calculation&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Manage Visitor Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;Security Guard&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Submit Leave Application&gt; using 
+      &lt;Desktop Client&gt; by &lt;Employee&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Manage System Configuration&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;View Business Dashboard&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Manager&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Query Audit Logs&gt; using &lt;Desktop 
+      Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Request Password Change&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Manage Recruitment&gt; using &lt;Desktop 
+      Client&gt; by &lt;Recruiter&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Review and Approve Payroll&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Initiate Data Backup&gt; using &lt;Desktop 
+      Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Initiate Log Archival&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Process New Employee Onboarding&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Process Employee Offboarding&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Send System Notification Email&gt; using 
+      &lt;Email Notification Service&gt; by &lt;System Administrator&gt;</B> 
+  </TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Create Job Posting&gt; using &lt;Desktop 
+      Client&gt; by &lt;Recruiter&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Illegal execution of &lt;Update Interview Status&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B> <BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR></TBODY></TABLE><BR><BR><A 
+name=availability_threats>
+<TABLE cellSpacing=1 cellPadding=0 width=790>
+  <TBODY>
+  <TR>
+    <TD class=itemHeader>Availability Threats</TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Submit Credentials&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Send Authentication Request&gt; using 
+      &lt;Application Server&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Canonicalization : Only accept primitive 
+            typed identified (e.g., integers) which are mapped to 
+filenames</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use well-known 
+            implementations of well-known cryptographic algorithms</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Use 
+            cryptographically generated random keys</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize platform 
+            supplied feature to store secret key (e.g., DPAPI)</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Cryptanalysis Attacks : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Integer Overflow/Underflow : Use Language 
+            features </TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>LDAP Injection : Untrusted input should be 
+            validated against an inclusion list</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use parameterized SQL 
+            statement</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>SQL Injection : Use stored procedure with 
+            no dynamic SQL</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>XML Injection : Perform context-sensitive 
+            encoding</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Manage Employee Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Initiate Payroll Calculation&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Manage Visitor Records&gt; using 
+      &lt;Desktop Client&gt; by &lt;Security Guard&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Submit Leave Application&gt; using 
+      &lt;Desktop Client&gt; by &lt;Employee&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Manage System Configuration&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;View Business Dashboard&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Manager&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Query Audit Logs&gt; using &lt;Desktop 
+      Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Request Password Change&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Manage Recruitment&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Review and Approve Payroll&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Finance&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Initiate Data Backup&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Initiate Log Archival&gt; using 
+      &lt;Desktop Client&gt; by &lt;System Administrator&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Process New Employee Onboarding&gt; 
+      using &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Process Employee Offboarding&gt; using 
+      &lt;Desktop Client&gt; by &lt;HR Specialist&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Send System Notification Email&gt; 
+      using &lt;Email Notification Service&gt; by &lt;System 
+      Administrator&gt;</B></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Create Job Posting&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR>
+  <TR>
+    <TD><B>Ineffective execution of &lt;Update Interview Status&gt; using 
+      &lt;Desktop Client&gt; by &lt;Recruiter&gt;</B><BR><BR>
+      <TABLE cellSpacing=1 cellPadding=0 width="80%" align=center>
+        <TBODY>
+        <TR>
+          <TD class=itemHeader>Countermeasures</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Performance should be 
+            considered a requirement especially for areas of the application 
+            where availab</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Implement appropriate 
+            exception handling</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Denial of Service : Don't display detailed 
+            error messages to users</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize SSL or 
+            IPSec w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Man in the Middle Attack : Utilize a 
+            well-known authentication protocol to authenticate the server</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Network Eavesdropping : Utilize SSL or 
+            IPSEC w/ Encryption to establish a secure communication 
+channel</TD></TR>
+        <TR>
+          <TD><INPUT type=checkbox>Password Brute Force : Implement a lockout 
+            policy</TD></TR></TBODY></TABLE><BR></TD></TR></TBODY></TABLE></A></BODY></HTML>
